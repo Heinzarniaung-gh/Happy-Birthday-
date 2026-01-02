@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    text-align: center;
+  }
+  .letter, .wishes, .final {
+    display: none;
+  }
+  h1, h2 {
+    margin: 20px 0;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    background-color: #ff5555;
+    color: white;
+    border-radius: 8px;
+  }
+  img {
+    max-width: 300px;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Initial Birthday Letter -->
+<div class="letter">
+  <h2>From Phyo Thiri Grandma</h2>
+  <h1>🎉🎂</h1>
+  <h2>To You</h2>
+  <button id="openLetterBtn">Open Birthday Letter</button>
+</div>
+
+<!-- Wishes Step by Step -->
+<div class="wishes">
+  <div class="wish" id="wish1">
+    <img src="https://c.tenor.com/gpNFUG7n8tIAAAAC/tenor.gif" alt="Flower GIF">
+    <h2>Here is a flower for your birthday</h2>
+    <button class="nextBtn">Next</button>
+  </div>
+  <div class="wish" id="wish2">
+    <img src="https://c.tenor.com/GMq4cs21SZAAAAAC/tenor.gif" alt="Gift GIF">
+    <h2>Here is a little birthday gift for you</h2>
+    <button class="nextBtn">Next</button>
+  </div>
+  <div class="wish" id="wish3">
+    <img src="https://media.tenor.com/9VqFjRDh2xkAAAAi/08020513mochi-mochi08020513.gif" alt="Cake GIF">
+    <h2>Here is a chocolate cake for you 🎂</h2>
+    <button class="nextBtn">Next</button>
+  </div>
+  <div class="wish" id="wish4">
+    <img src="https://media.tenor.com/KTx1WW-lmfUAAAAi/peach-and-goma-peach-goma.gif" alt="Love GIF">
+    <h2>Here is all my love and wishes for you ❤️</h2>
+    <button class="nextBtn">Next</button>
+  </div>
+</div>
+
+<!-- Final Page -->
+<div class="final">
+  <img src="https://c.tenor.com/u1OqA3bNXyQAAAAC/tenor.gif" alt="Birthday GIF">
+  <h1>Happy Birthday Phyo Thiri Grandma! 🎉🎂</h1>
+  <h2>You're my best friend and forever young 😉</h2>
+  <button id="yesBtn">Open Surprise</button>
+</div>
+
+<script>
+const letter = document.querySelector('.letter');
+const openLetterBtn = document.getElementById('openLetterBtn');
+const wishesDiv = document.querySelector('.wishes');
+const wishDivs = document.querySelectorAll('.wish');
+const finalDiv = document.querySelector('.final');
+const yesBtn = document.getElementById('yesBtn');
+
+let currentWish = 0;
+
+// Show initial letter
+letter.style.display = 'block';
+
+// Open Letter button
+openLetterBtn.addEventListener('click', () => {
+  letter.style.display = 'none';
+  wishesDiv.style.display = 'block';
+  wishDivs[currentWish].style.display = 'block';
+});
+
+// Next buttons for wishes
+document.querySelectorAll('.nextBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    wishDivs[currentWish].style.display = 'none';
+    currentWish++;
+    if(currentWish < wishDivs.length){
+      wishDivs[currentWish].style.display = 'block';
+    } else {
+      wishesDiv.style.display = 'none';
+      finalDiv.style.display = 'block';
+    }
+  });
+});
+
+// Surprise button does nothing
+yesBtn.addEventListener('click', () => {
+  alert("🎉 Surprise! Happy Birthday! 🎂");
+});
+</script>
+
+</body>
+</html>
